@@ -29,10 +29,12 @@
   document.querySelectorAll('.ads-compare-open').forEach(link => {
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const thumbnail = link.querySelector('img') || link.closest('figure')?.querySelector('img');
+      const imageTitle = link.dataset.title?.trim();
+      if (!thumbnail || !imageTitle || dialog.open) return;
       event.preventDefault();
       trigger = link;
-      const thumbnail = link.closest('figure').querySelector('img');
-      title.textContent = link.dataset.title;
+      title.textContent = imageTitle;
       image.src = link.href;
       image.alt = thumbnail.alt;
       zoom = 1;
